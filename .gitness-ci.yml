@@ -1,17 +1,6 @@
 stages:
-  - mirror
   - publish
   - deploy
-
-mirror:
-  stage: mirror
-  script:
-    - setsid ./ci/mirror.sh
-  only:
-    refs:
-      - /^(master.*)$/
-  tags:
-    - mirror
 
 covid-stats-x86:
   stage: publish
@@ -24,7 +13,7 @@ covid-stats-x86:
       - ./ci/**/*
       - get_stats.sh
       - Dockerfile
-      - .gitlab-ci.yml
+      - .gitness-ci.yml
   tags:
     - imagesbuilder
 
@@ -39,7 +28,7 @@ covid-stats-arm:
       - ./ci/**/*
       - get_stats.sh
       - Dockerfile.arm
-      - .gitlab-ci.yml
+      - .gitness-ci.yml
   tags:
     - buildarm
 
@@ -54,6 +43,6 @@ deploy:
       - ./ci/**/*
       - get_stats.sh
       - Dockerfile.arm
-      - .gitlab-ci.yml
+      - .gitness-ci.yml
   tags:
     - covid19
